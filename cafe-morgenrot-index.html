@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Café Morgenrot – Berlin Prenzlauer Berg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #F7F3EE;
+  --warm-white: #FDFAF7;
+  --espresso: #2C1A0E;
+  --mocha: #6B3F1E;
+  --caramel: #C27B3A;
+  --sage: #7A8C6E;
+  --border: rgba(44,26,14,.1);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--espresso);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  background: var(--cream);
+  border-bottom: 0.5px solid var(--border);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  z-index: 100;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--espresso);
+  letter-spacing: .01em;
+}
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 13px;
+  color: var(--mocha);
+  text-decoration: none;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: color .15s;
+}
+.nav-links a:hover { color: var(--caramel); }
+
+/* HERO */
+.hero {
+  background: var(--espresso);
+  color: var(--warm-white);
+  padding: 5rem 2rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  max-width: 100%;
+}
+.hero-text {}
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--caramel);
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+  font-weight: 400;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--caramel);
+}
+.hero-sub {
+  font-size: 15px;
+  color: rgba(253,250,247,.65);
+  max-width: 380px;
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--caramel);
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: opacity .15s;
+}
+.hero-cta:hover { opacity: .88; }
+.hero-img-area {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  height: 320px;
+}
+.img-card {
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+.img-card-tall { grid-row: span 2; }
+.img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+.img-1 { background: #3D2412; }
+.img-2 { background: #4A3020; }
+.img-3 { background: #5C3D22; }
+
+/* INFO STRIP */
+.info-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 0.5px solid var(--border);
+}
+.info-item {
+  padding: 1.75rem 2rem;
+  border-right: 0.5px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.info-item:last-child { border-right: none; }
+.info-icon {
+  font-size: 20px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.info-label {
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--sage);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.info-val {
+  font-size: 14px;
+  color: var(--espresso);
+  line-height: 1.5;
+}
+
+/* MENU SECTION */
+.section {
+  padding: 4rem 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.section-eyebrow {
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--caramel);
+  font-weight: 500;
+  margin-bottom: .5rem;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  margin-bottom: 2.5rem;
+  color: var(--espresso);
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1px;
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--border);
+}
+.menu-item {
+  background: var(--warm-white);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.menu-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--espresso);
+  margin-bottom: 3px;
+}
+.menu-desc {
+  font-size: 12px;
+  color: var(--sage);
+}
+.menu-price {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--caramel);
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+/* DIVIDER */
+.divider {
+  border: none;
+  border-top: 0.5px solid var(--border);
+  margin: 0 2rem;
+}
+
+/* RESERVATION */
+.reservation-band {
+  background: var(--espresso);
+  color: var(--warm-white);
+  padding: 3.5rem 2rem;
+  text-align: center;
+}
+.reservation-band h2 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 400;
+  margin-bottom: .75rem;
+}
+.reservation-band p {
+  color: rgba(253,250,247,.6);
+  font-size: 14px;
+  margin-bottom: 1.5rem;
+}
+.res-contact {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.res-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 22px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-decoration: none;
+  transition: opacity .15s;
+}
+.res-btn-primary { background: var(--caramel); color: #fff; }
+.res-btn-secondary { border: 0.5px solid rgba(253,250,247,.3); color: var(--warm-white); }
+.res-btn:hover { opacity: .8; }
+
+/* FOOTER */
+footer {
+  padding: 2rem;
+  border-top: 0.5px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--sage);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ── CHAT WIDGET ── */
+#cf-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--caramel);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(194,123,58,.4);
+  transition: transform .2s, box-shadow .2s;
+  z-index: 9999;
+}
+#cf-fab:hover { transform: scale(1.07); box-shadow: 0 6px 24px rgba(194,123,58,.55); }
+#cf-fab svg { position: absolute; transition: opacity .2s, transform .2s; }
+#cf-fab .ico-chat { opacity: 1; transform: scale(1); }
+#cf-fab .ico-close { opacity: 0; transform: rotate(-90deg) scale(.6); }
+#cf-fab.open .ico-chat { opacity: 0; transform: rotate(90deg) scale(.6); }
+#cf-fab.open .ico-close { opacity: 1; transform: rotate(0) scale(1); }
+
+#cf-panel {
+  position: fixed;
+  bottom: 88px;
+  right: 24px;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  height: 480px;
+  max-height: calc(100vh - 110px);
+  background: var(--warm-white);
+  border: 0.5px solid var(--border);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 9998;
+  box-shadow: 0 16px 48px rgba(44,26,14,.18);
+  transform: translateY(12px) scale(.97);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1), opacity .2s;
+}
+#cf-panel.open { transform: none; opacity: 1; pointer-events: all; }
+
+.cf-hdr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 0.5px solid var(--border);
+  background: var(--espresso);
+  flex-shrink: 0;
+}
+.cf-av {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--caramel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-style: italic;
+  color: #fff;
+  flex-shrink: 0;
+}
+.cf-hdr-name { font-size: 13.5px; font-weight: 500; color: var(--warm-white); }
+.cf-hdr-status { font-size: 11px; color: var(--caramel); display: flex; align-items: center; gap: 4px; }
+.cf-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--caramel); animation: cfpulse 2s infinite; }
+@keyframes cfpulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+.cf-clr { background: none; border: none; cursor: pointer; color: rgba(253,250,247,.4); padding: 4px; border-radius: 6px; transition: color .15s; display: flex; margin-left: auto; }
+.cf-clr:hover { color: rgba(253,250,247,.8); }
+
+.cf-msgs { flex: 1; overflow-y: auto; padding: 14px 14px 0; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; }
+.cf-msgs::-webkit-scrollbar { width: 3px; }
+.cf-msgs::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.cf-msg { display: flex; gap: 7px; align-items: flex-end; animation: cfin .18s ease both; }
+@keyframes cfin { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:none} }
+.cf-msg.user { flex-direction: row-reverse; }
+.cf-mav { width: 24px; height: 24px; border-radius: 50%; background: var(--caramel); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 10px; font-style: italic; color: #fff; }
+.cf-msg.user .cf-mav { background: rgba(44,26,14,.15); color: var(--mocha); font-style: normal; font-size: 9px; font-family: var(--font-body); font-weight: 500; }
+.cf-bbl { max-width: 82%; padding: 9px 13px; border-radius: 14px; font-size: 13px; line-height: 1.55; color: var(--espresso); background: #F0EAE2; border: 0.5px solid var(--border); word-break: break-word; }
+.cf-msg.user .cf-bbl { background: var(--caramel); color: #fff; border-color: transparent; }
+.cf-bbl p { margin-bottom: .3em; }
+.cf-bbl p:last-child { margin-bottom: 0; }
+.cf-bbl strong { color: var(--mocha); }
+.cf-msg.user .cf-bbl strong { color: rgba(255,255,255,.9); }
+
+.cf-typing { display: flex; gap: 4px; align-items: center; padding: 10px 14px; background: #F0EAE2; border: 0.5px solid var(--border); border-radius: 14px; width: fit-content; }
+.cf-typing span { width: 5px; height: 5px; border-radius: 50%; background: var(--mocha); animation: cftype 1.2s infinite; }
+.cf-typing span:nth-child(2){animation-delay:.2s}
+.cf-typing span:nth-child(3){animation-delay:.4s}
+@keyframes cftype { 0%,60%,100%{opacity:.25;transform:scale(.85)} 30%{opacity:1;transform:scale(1.15)} }
+
+.cf-qr { display: flex; gap: 5px; flex-wrap: wrap; padding: 10px 14px 0; flex-shrink: 0; }
+.cf-q { font-size: 11.5px; padding: 5px 10px; border-radius: 14px; border: 0.5px solid rgba(194,123,58,.4); background: rgba(194,123,58,.07); color: var(--mocha); cursor: pointer; transition: all .14s; white-space: nowrap; }
+.cf-q:hover { background: rgba(194,123,58,.14); }
+
+.cf-inp-row { display: flex; gap: 8px; padding: 10px 12px 14px; border-top: 0.5px solid var(--border); flex-shrink: 0; align-items: flex-end; }
+#cf-inp { flex: 1; background: #F0EAE2; border: 0.5px solid var(--border); border-radius: 10px; padding: 9px 12px; color: var(--espresso); font-size: 13px; font-family: var(--font-body); resize: none; outline: none; min-height: 36px; max-height: 90px; line-height: 1.4; transition: border-color .15s; }
+#cf-inp::placeholder { color: rgba(44,26,14,.35); }
+#cf-inp:focus { border-color: var(--caramel); }
+#cf-send { width: 36px; height: 36px; border-radius: 10px; background: var(--caramel); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: opacity .15s, transform .1s; }
+#cf-send:hover { opacity: .85; }
+#cf-send:active { transform: scale(.92); }
+#cf-send:disabled { opacity: .3; cursor: default; }
+
+/* DEMO BADGE */
+.demo-badge {
+  position: fixed;
+  top: 70px;
+  right: 16px;
+  background: var(--espresso);
+  color: var(--warm-white);
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  z-index: 200;
+  font-weight: 500;
+  letter-spacing: .04em;
+  opacity: .85;
+}
+</style>
+</head>
+<body>
+
+<div class="demo-badge">Live-Demo · W&amp;M Digital Berlin</div>
+
+<nav>
+  <div class="nav-logo">Café Morgenrot</div>
+  <ul class="nav-links">
+    <li><a href="#">Karte</a></li>
+    <li><a href="#">Über uns</a></li>
+    <li><a href="#">Reservierung</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Seit 2009 · Prenzlauer Berg</div>
+    <h1 class="hero-title">Wo der Morgen<br><em>langsam beginnt</em></h1>
+    <p class="hero-sub">Hausgerösteter Espresso, selbst gebackenes Brot und ein Frühstück das sich Zeit lässt – mitten im Helmholtzkiez.</p>
+    <a class="hero-cta" href="#">Tisch reservieren</a>
+  </div>
+  <div class="hero-img-area">
+    <div class="img-card img-card-tall img-1" style="display:flex;align-items:center;justify-content:center;font-size:48px">☕</div>
+    <div class="img-card img-2" style="display:flex;align-items:center;justify-content:center;font-size:32px">🥐</div>
+    <div class="img-card img-3" style="display:flex;align-items:center;justify-content:center;font-size:32px">🪴</div>
+  </div>
+</section>
+
+<div class="info-strip">
+  <div class="info-item">
+    <div class="info-icon">🕐</div>
+    <div>
+      <div class="info-label">Öffnungszeiten</div>
+      <div class="info-val">Mo–Fr 8–18 Uhr<br>Sa–So 9–19 Uhr</div>
+    </div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">📍</div>
+    <div>
+      <div class="info-label">Adresse</div>
+      <div class="info-val">Lychener Str. 48<br>10437 Berlin</div>
+    </div>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">📞</div>
+    <div>
+      <div class="info-label">Reservierung</div>
+      <div class="info-val">030 44 81 92 03<br>info@cafe-morgenrot.de</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-eyebrow">Unsere Karte</div>
+  <h2 class="section-title">Frühstück & Mittag</h2>
+  <div class="menu-grid">
+    <div class="menu-item">
+      <div>
+        <div class="menu-name">Morgenrot-Frühstück</div>
+        <div class="menu-desc">Sauerteigbrot, Aufschnitt, Ei, Marmelade, Kaffee</div>
+      </div>
+      <div class="menu-price">14,50 €</div>
+    </div>
+    <div class="menu-item">
+      <div>
+        <div class="menu-name">Avocado Toast</div>
+        <div class="menu-desc">Dinkel-Vollkornbrot, Avocado, Chili, Sesam, Ei</div>
+      </div>
+      <div class="menu-price">11,00 €</div>
+    </div>
+    <div class="menu-item">
+      <div>
+        <div class="menu-name">Granola Bowl</div>
+        <div class="menu-desc">Hafergranola, Joghurt, Saisonfrüchte, Honig</div>
+      </div>
+      <div class="menu-price">9,50 €</div>
+    </div>
+    <div class="menu-item">
+      <div>
+        <div class="menu-name">Eier Benedikt</div>
+        <div class="menu-desc">Pochiertes Ei, Lachs, Hollandaise auf Toastbrot</div>
+      </div>
+      <div class="menu-price">13,00 €</div>
+    </div>
+    <div class="menu-item">
+      <div>
+        <div class="menu-name">Espresso / Cappuccino</div>
+        <div class="menu-desc">Hausröstung, Bio-Vollmilch auf Wunsch vegan</div>
+      </div>
+      <div class="menu-price">2,80 / 3,90 €</div>
+    </div>
+    <div class="menu-item">
+      <div>
+        <div class="menu-name">Frischer Orangensaft</div>
+        <div class="menu-desc">Täglich frisch gepresst, 0,3 l</div>
+      </div>
+      <div class="menu-price">4,50 €</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="reservation-band">
+  <h2>Einen Tisch reservieren</h2>
+  <p>Für Gruppen ab 6 Personen bitten wir um Voranmeldung.</p>
+  <div class="res-contact">
+    <a class="res-btn res-btn-primary" href="tel:+493044819203">☎ Anrufen</a>
+    <a class="res-btn res-btn-secondary" href="mailto:info@cafe-morgenrot.de">✉ E-Mail</a>
+  </div>
+</div>
+
+<footer>
+  <div>© 2025 Café Morgenrot · Lychener Str. 48, 10437 Berlin</div>
+  <div>Impressum · Datenschutz</div>
+</footer>
+
+<!-- ── CHAT WIDGET ── -->
+<button id="cf-fab" aria-label="Assistent öffnen" onclick="cfToggle()">
+  <svg class="ico-chat" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+  </svg>
+  <svg class="ico-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+  </svg>
+</button>
+
+<div id="cf-panel">
+  <div class="cf-hdr">
+    <div class="cf-av">M</div>
+    <div style="flex:1">
+      <div class="cf-hdr-name">Café Morgenrot – Assistent</div>
+      <div class="cf-hdr-status"><span class="cf-dot"></span>Online · KI-Assistent</div>
+    </div>
+    <button class="cf-clr" onclick="cfClear()" title="Chat leeren" aria-label="Chat leeren">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+    </button>
+  </div>
+  <div class="cf-msgs" id="cf-msgs"></div>
+  <div class="cf-qr" id="cf-qr">
+    <button class="cf-q" onclick="cfQuick('Wann habt ihr geöffnet?')">Öffnungszeiten</button>
+    <button class="cf-q" onclick="cfQuick('Kann ich einen Tisch reservieren?')">Tisch reservieren</button>
+    <button class="cf-q" onclick="cfQuick('Gibt es vegane Optionen?')">Veganes Angebot</button>
+    <button class="cf-q" onclick="cfQuick('Wo seid ihr genau?')">Adresse & Anfahrt</button>
+  </div>
+  <div class="cf-inp-row">
+    <textarea id="cf-inp" placeholder="Frag uns etwas…" rows="1"
+      onkeydown="cfKey(event)" oninput="cfResize(this)"></textarea>
+    <button id="cf-send" onclick="cfSend()" aria-label="Senden">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+// ── EmailJS Konfiguration ── trage hier deine eigenen Werte ein
+var EMAILJS_PUBLIC_KEY  = "DEIN_PUBLIC_KEY";   // Account → General → Public Key
+var EMAILJS_SERVICE_ID  = "DEIN_SERVICE_ID";   // z.B. service_abc123
+var EMAILJS_TEMPLATE_ID = "DEIN_TEMPLATE_ID";  // z.B. template_xyz789
+
+(function() { if (typeof emailjs !== 'undefined') emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); })();
+
+var CF_SYS = "Du bist der freundliche KI-Assistent des Café Morgenrot in Berlin Prenzlauer Berg. Antworte immer auf Deutsch, kurz und herzlich.\n\nInfos über das Café:\n- Name: Café Morgenrot\n- Adresse: Lychener Str. 48, 10437 Berlin\n- Telefon: 030 44 81 92 03\n- E-Mail: info@cafe-morgenrot.de\n- Öffnungszeiten: Mo–Fr 8–18 Uhr, Sa–So 9–19 Uhr\n\nSpeisekarte (Auswahl):\n- Morgenrot-Frühstück 14,50 €, Avocado Toast 11,00 €, Granola Bowl 9,50 €, Eier Benedikt 13,00 €\n- Espresso 2,80 €, Cappuccino 3,90 €, Orangensaft 4,50 €\n- Vegane Optionen: Granola Bowl, Avocado Toast (ohne Ei), alle Kaffees auch mit Hafermilch\n\nAnfahrt: U2 Schönhauser Allee (5 Min.), Tram M12 direkt vor der Tür.\n\nTISCHBUCHUNG – WICHTIG:\nWenn jemand einen Tisch reservieren möchte, führe eine Schritt-für-Schritt-Buchung durch. Frage IMMER in dieser Reihenfolge, jeweils eine Frage pro Nachricht:\n1. Für welches Datum möchten Sie reservieren?\n2. Für wie viele Personen?\n3. Zu welcher Uhrzeit? (Öffnungszeiten beachten)\n4. Auf welchen Namen soll die Reservierung laufen?\n5. Ihre E-Mail-Adresse für die Bestätigung?\nSobald du alle 5 Angaben hast, antworte mit exakt diesem JSON-Block (nichts anderes davor oder danach):\n{\"BUCHUNG\": true, \"name\": \"[Name]\", \"datum\": \"[Datum]\", \"uhrzeit\": \"[Uhrzeit]\", \"personen\": \"[Anzahl]\", \"email\": \"[E-Mail]\"}\n\nFür alle anderen Fragen antworte normal und freundlich.";
+
+
+var CF_MSGS = [];
+var CF_BUSY = false;
+var CF_OPEN = false;
+
+function cfToggle() {
+  CF_OPEN = !CF_OPEN;
+  document.getElementById("cf-fab").classList.toggle("open", CF_OPEN);
+  document.getElementById("cf-panel").classList.toggle("open", CF_OPEN);
+  if (CF_OPEN && CF_MSGS.length === 0) cfWelcome();
+  if (CF_OPEN) setTimeout(function() { var el = document.getElementById("cf-inp"); if (el) el.focus(); }, 280);
+}
+
+function cfWelcome() {
+  cfAddBot("Hallo! Willkommen beim Café Morgenrot. Ich helfe gerne bei Fragen zu unserer Speisekarte, Öffnungszeiten, Reservierungen oder der Anfahrt. Was kann ich für Sie tun?");
+}
+
+function cfAddBot(text) {
+  var el = document.getElementById("cf-msgs");
+  if (!el) return;
+  var d = document.createElement("div");
+  d.className = "cf-msg bot";
+  d.innerHTML = "<div class=\"cf-mav\">M</div><div class=\"cf-bbl\">" + cfFmt(text) + "</div>";
+  el.appendChild(d);
+  cfScroll();
+}
+
+function cfAddUser(text) {
+  var el = document.getElementById("cf-msgs");
+  if (!el) return;
+  var d = document.createElement("div");
+  d.className = "cf-msg user";
+  d.innerHTML = "<div class=\"cf-mav\">Du</div><div class=\"cf-bbl\">" + cfEsc(text) + "</div>";
+  el.appendChild(d);
+  cfScroll();
+}
+
+function cfShowTyping() {
+  var el = document.getElementById("cf-msgs");
+  if (!el) return;
+  var d = document.createElement("div");
+  d.className = "cf-msg bot"; d.id = "cf-typing";
+  d.innerHTML = "<div class=\"cf-mav\">M</div><div class=\"cf-typing\"><span></span><span></span><span></span></div>";
+  el.appendChild(d); cfScroll();
+}
+function cfHideTyping() { var t = document.getElementById("cf-typing"); if (t) t.remove(); }
+function cfScroll() { var el = document.getElementById("cf-msgs"); if (el) el.scrollTop = el.scrollHeight; }
+function cfEsc(t) { return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function cfFmt(t) {
+  return "<p>" + cfEsc(t)
+    .replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>")
+    .replace(/\n\n/g,"</p><p>")
+    .replace(/\n/g,"<br>") + "</p>";
+}
+function cfHideQr() { var el = document.getElementById("cf-qr"); if (el) el.style.display = "none"; }
+
+async function cfSend() {
+  if (CF_BUSY) return;
+  var inp = document.getElementById("cf-inp");
+  if (!inp) return;
+  var text = inp.value.trim();
+  if (!text) return;
+  inp.value = ""; inp.style.height = "auto";
+  cfHideQr(); cfAddUser(text);
+  CF_MSGS.push({ role: "user", content: text });
+  CF_BUSY = true;
+  var btn = document.getElementById("cf-send");
+  if (btn) btn.disabled = true;
+  cfShowTyping();
+  try {
+    var PROXY = window.CF_PROXY || "https://api.anthropic.com/v1/messages";
+    var res = await fetch(PROXY, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ model: "claude-sonnet-4-6", max_tokens: 600, system: CF_SYS, messages: CF_MSGS })
+    });
+    var data = await res.json();
+    cfHideTyping();
+    if (data.content && data.content[0] && data.content[0].text) {
+      var reply = data.content[0].text;
+      CF_MSGS.push({ role: "assistant", content: reply });
+
+      // ── Buchungs-Erkennung ──
+      var jsonMatch = reply.match(/\{[\s\S]*"BUCHUNG"\s*:\s*true[\s\S]*\}/);
+      if (jsonMatch) {
+        try {
+          var booking = JSON.parse(jsonMatch[0]);
+          cfShowBookingCard(booking);
+        } catch(e) {
+          cfAddBot(reply);
+        }
+      } else {
+        cfAddBot(reply);
+      }
+    } else {
+      cfAddBot("Entschuldigung, ich konnte gerade nicht antworten. Bitte rufen Sie uns direkt an: 030 44 81 92 03.");
+    }
+  } catch(e) {
+    cfHideTyping();
+    cfAddBot("Verbindungsfehler – bitte versuchen Sie es erneut oder rufen Sie uns an: 030 44 81 92 03.");
+  }
+  CF_BUSY = false;
+  if (btn) btn.disabled = false;
+  var inp2 = document.getElementById("cf-inp");
+  if (inp2) inp2.focus();
+}
+
+function cfShowBookingCard(b) {
+  var el = document.getElementById("cf-msgs");
+  if (!el) return;
+  var d = document.createElement("div");
+  d.className = "cf-msg bot";
+  d.innerHTML = "<div class=\"cf-mav\">M</div><div class=\"cf-bbl\" style=\"max-width:92%\">" +
+    "<div style=\"font-weight:500;margin-bottom:8px;color:var(--mocha)\">Reservierungsanfrage bestätigen</div>" +
+    "<div style=\"font-size:12px;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin-bottom:12px\">" +
+    "<span style=\"color:var(--sage)\">Datum</span><span>" + cfEsc(b.datum) + "</span>" +
+    "<span style=\"color:var(--sage)\">Uhrzeit</span><span>" + cfEsc(b.uhrzeit) + "</span>" +
+    "<span style=\"color:var(--sage)\">Personen</span><span>" + cfEsc(b.personen) + "</span>" +
+    "<span style=\"color:var(--sage)\">Name</span><span>" + cfEsc(b.name) + "</span>" +
+    "<span style=\"color:var(--sage)\">E-Mail</span><span>" + cfEsc(b.email) + "</span>" +
+    "</div>" +
+    "<button onclick=\"cfConfirmBooking(" + JSON.stringify(JSON.stringify(b)) + ")\" " +
+    "style=\"width:100%;padding:9px;background:var(--caramel);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit\">Jetzt verbindlich anfragen →</button>" +
+    "<div style=\"font-size:11px;color:var(--sage);margin-top:6px;text-align:center\">Sie erhalten eine Bestätigung per E-Mail</div>" +
+    "</div>";
+  el.appendChild(d);
+  cfScroll();
+}
+
+async function cfConfirmBooking(jsonStr) {
+  var b = JSON.parse(jsonStr);
+  // Disable confirm button
+  var btns = document.querySelectorAll("#cf-msgs button");
+  btns.forEach(function(btn) { btn.disabled = true; btn.textContent = "Wird gesendet…"; });
+
+  try {
+    if (typeof emailjs === 'undefined') throw new Error("EmailJS nicht geladen");
+
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      to_email:     "info@cafe-morgenrot.de",
+      reply_to:     b.email,
+      gast_name:    b.name,
+      gast_email:   b.email,
+      datum:        b.datum,
+      uhrzeit:      b.uhrzeit,
+      personen:     b.personen,
+      message:      "Neue Tischreservierung über den Website-Assistenten:\n\nName: " + b.name + "\nDatum: " + b.datum + "\nUhrzeit: " + b.uhrzeit + "\nPersonen: " + b.personen + "\nE-Mail: " + b.email
+    });
+
+    cfAddBot("Ihre Reservierungsanfrage für " + b.datum + " um " + b.uhrzeit + " Uhr (" + b.personen + " Personen) wurde erfolgreich gesendet! Wir melden uns in Kürze bei " + b.email + ". Wir freuen uns auf Sie! ☕");
+  } catch(e) {
+    // Fallback: mailto link
+    var subject = encodeURIComponent("Tischreservierung – " + b.name + " – " + b.datum);
+    var body = encodeURIComponent("Neue Tischreservierung:\n\nName: " + b.name + "\nDatum: " + b.datum + "\nUhrzeit: " + b.uhrzeit + "\nPersonen: " + b.personen + "\nE-Mail: " + b.email);
+    window.location.href = "mailto:info@cafe-morgenrot.de?subject=" + subject + "&body=" + body;
+    cfAddBot("Ihr E-Mail-Programm öffnet sich jetzt mit der fertigen Buchungsanfrage – einfach absenden!");
+  }
+}
+
+function cfQuick(t) { var inp = document.getElementById("cf-inp"); if (inp) { inp.value = t; cfSend(); } }
+function cfClear() { CF_MSGS = []; var el = document.getElementById("cf-msgs"); if (el) el.innerHTML = ""; var qr = document.getElementById("cf-qr"); if (qr) qr.style.display = "flex"; cfWelcome(); }
+function cfKey(e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); cfSend(); } }
+function cfResize(el) { el.style.height = "auto"; el.style.height = Math.min(el.scrollHeight, 90) + "px"; }
+</script>
+
+</body>
+</html>
